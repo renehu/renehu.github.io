@@ -17,7 +17,7 @@ For more details, check out the [documentation](https://stack.jimmycai.com/writi
 
 ## YouTube video
 
-{{< youtube "0qwALOOvUik" >}}
+{{< youtube "5oYzzQztxEc" >}}
 
 ## Generic video file
 
@@ -25,11 +25,11 @@ For more details, check out the [documentation](https://stack.jimmycai.com/writi
 
 ## Gist
 
-{{< gist CaiJimmy e2751a943de10b2a5b3a8a6c2120cb86 >}}
+{{< gist renehu 0861a91d7e57b87b1e83cb688da1145b >}}
 
-## GitLab
+## GitHub
 
-{{< gitlab 2589724 >}}
+{{< github "https://github.com/renehu/lightspeed-inventory-auto-count/blob/main/inventory-auto-count.js" >}}
 
 ## Quote
 

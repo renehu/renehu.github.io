@@ -1,0 +1,21 @@
+{{- /*
+  Embed a file from a public GitHub repo, fetched and highlighted at build time.
+  Usage: {{< github "https://github.com/<user>/<repo>/blob/<branch>/<path>" >}}
+  Optional second argument: language for highlighting (defaults to file extension).
+*/ -}}
+{{- $url := .Get 0 -}}
+{{- $raw := replace (replace $url "https://github.com/" "https://raw.githubusercontent.com/") "/blob/" "/" -}}
+{{- $lang := .Get 1 | default (strings.TrimPrefix "." (path.Ext $url)) -}}
+{{- $name := path.Base $url -}}
+{{- with resources.GetRemote $raw -}}
+  {{- with .Err -}}
+    {{- warnf "github shortcode: could not fetch %s: %s" $raw . -}}
+    <p><a href="{{ $url }}">{{ $name }}</a></p>
+  {{- else -}}
+    {{- transform.Highlight .Content $lang -}}
+    <p><a href="{{ $url }}" target="_blank" rel="noopener">{{ $name }}</a> — view on GitHub</p>
+  {{- end -}}
+{{- else -}}
+  {{- warnf "github shortcode: could not fetch %s" $raw -}}
+  <p><a href="{{ $url }}">{{ $name }}</a></p>
+{{- end -}}
