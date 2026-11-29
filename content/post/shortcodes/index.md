@@ -7,6 +7,14 @@ image: cover.jpg
 
 For more details, check out the [documentation](https://stack.jimmycai.com/writing/shortcodes).
 
+## GitHub
+
+{{< github "https://github.com/renehu/lightspeed-inventory-auto-count/blob/main/inventory-auto-count.js" >}}
+
+## Gist
+
+{{< gist renehu 0861a91d7e57b87b1e83cb688da1145b >}}
+
 <!-- ## Bilibili video
 
 {{< bilibili "BV1d4411N7zD" >}}
@@ -19,17 +27,10 @@ For more details, check out the [documentation](https://stack.jimmycai.com/writi
 
 {{< youtube "5oYzzQztxEc" >}}
 
+<!--
 ## Generic video file
 
-{{< video "https://www.w3schools.com/tags/movie.mp4" >}}
-
-## Gist
-
-{{< gist renehu 0861a91d7e57b87b1e83cb688da1145b >}}
-
-## GitHub
-
-{{< github "https://github.com/renehu/lightspeed-inventory-auto-count/blob/main/inventory-auto-count.js" >}}
+{{< video "https://www.w3schools.com/tags/movie.mp4" >}} -->
 
 ## Quote
 
