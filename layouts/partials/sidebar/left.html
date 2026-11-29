@@ -41,7 +41,7 @@
             </div>
             <hr class="profile-divider">
             {{ end }}
-            <h2 class="site-description">{{ .Site.Params.sidebar.subtitle }}</h2>
+            <h2 class="site-description">{{ .Site.Params.sidebar.subtitle | htmlEscape | replaceRE "\n" "<br>" | safeHTML }}</h2>
         </div>
     </header>
 
