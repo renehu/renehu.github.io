@@ -3,7 +3,7 @@ title: Hello World — A Little About Me
 description: Welcome to my website
 slug: hello-world
 date: 2026-11-26 00:00:00+0000
-image: darwin.jpg
+image: sunset.jpg
 categories:
   - About Me
 tags:
@@ -50,6 +50,8 @@ I hope to continue building my career in the Northern Territory and use my techn
 ## About This Website
 
 This website is a space where I share my professional experiences, technical knowledge, personal interests and thoughts along the way.
+
+> Photo: Darwin, Northern Territory — through my own lens.
 
 <blockquote><p id="browserAgent">Loading browser agent information...</p></blockquote>
 
