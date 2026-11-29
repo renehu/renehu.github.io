@@ -58,3 +58,50 @@
         justify-content: center;
     }
 }
+
+/* Collapsible code embeds (layouts/shortcodes/github.html) */
+.code-collapse {
+    position: relative;
+
+    &.is-collapsed .highlight {
+        max-height: var(--code-collapse-height, 360px);
+        overflow-y: hidden;
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 64px;
+            pointer-events: none;
+            background: linear-gradient(to bottom, transparent, var(--pre-background-color));
+        }
+    }
+
+    .code-collapse-toggle {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 8px 12px;
+        border: 1px solid var(--card-separator-color);
+        border-radius: var(--tag-border-radius, 4px);
+        background: var(--card-background);
+        color: var(--accent-color);
+        font-size: 1.4rem;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--pre-background-color);
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+.code-collapse-source {
+    font-size: 1.4rem;
+}

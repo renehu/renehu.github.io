@@ -1,21 +1,93 @@
 {{- /*
   Embed a file from a public GitHub repo, fetched and highlighted at build time.
-  Usage: {{< github "https://github.com/<user>/<repo>/blob/<branch>/<path>" >}}
-  Optional second argument: language for highlighting (defaults to file extension).
+  Long files are collapsed to a preview with a "Show all" toggle.
+
+  Usage:
+    {{< github "https://github.com/<user>/<repo>/blob/<branch>/<path>" >}}
+    {{< github url="https://github.com/..." lines=20 lang="js" >}}
+
+  Params:
+    url   – GitHub file URL (or first positional argument)
+    lang  – language for highlighting (default: file extension)
+    lines – lines shown before "Show all"; 0 disables collapsing (default: 15)
 */ -}}
-{{- $url := .Get 0 -}}
+{{- $url := "" -}}
+{{- $lang := "" -}}
+{{- $lines := 15 -}}
+{{- if .IsNamedParams -}}
+  {{- $url = .Get "url" -}}
+  {{- $lang = .Get "lang" | default "" -}}
+  {{- with .Get "lines" }}{{ $lines = int . }}{{ end -}}
+{{- else -}}
+  {{- $url = .Get 0 -}}
+  {{- $lang = .Get 1 | default "" -}}
+{{- end -}}
+{{- $lang = $lang | default (strings.TrimPrefix "." (path.Ext $url)) -}}
 {{- $raw := replace (replace $url "https://github.com/" "https://raw.githubusercontent.com/") "/blob/" "/" -}}
-{{- $lang := .Get 1 | default (strings.TrimPrefix "." (path.Ext $url)) -}}
 {{- $name := path.Base $url -}}
+{{- $link := printf `<p class="code-collapse-source"><a href="%s" target="_blank" rel="noopener">%s</a> — view on GitHub</p>` $url $name -}}
+
 {{- with resources.GetRemote $raw -}}
   {{- with .Err -}}
     {{- warnf "github shortcode: could not fetch %s: %s" $raw . -}}
-    <p><a href="{{ $url }}">{{ $name }}</a></p>
+    {{- $link | safeHTML -}}
   {{- else -}}
-    {{- transform.Highlight .Content $lang -}}
-    <p><a href="{{ $url }}" target="_blank" rel="noopener">{{ $name }}</a> — view on GitHub</p>
+    {{- $code := strings.TrimRight "\n" .Content -}}
+    {{- $total := len (split $code "\n") -}}
+    {{- /* Render as a Markdown code fence so it matches other code blocks (incl. the theme's Copy button) */ -}}
+    {{- $fence := printf "~~~~~~%s\n%s\n~~~~~~" $lang $code -}}
+    <div class="code-collapse" data-lines="{{ $lines }}" data-total="{{ $total }}">
+      {{- $.Page.RenderString (dict "display" "block") $fence -}}
+      {{- if and (gt $lines 0) (gt $total $lines) }}
+      <button type="button" class="code-collapse-toggle" hidden
+        data-expand="Show all {{ $total }} lines ▾" data-collapse="Collapse ▴">Show all {{ $total }} lines ▾</button>
+      {{- end }}
+    </div>
+    {{- $link | safeHTML -}}
+
+    {{- if not ($.Page.Scratch.Get "codeCollapseScript") -}}
+      {{- $.Page.Scratch.Set "codeCollapseScript" true }}
+<script>
+(() => {
+  // Collapse long embedded code blocks to the first N lines. Without JS they stay fully expanded.
+  const setup = () => document.querySelectorAll('.code-collapse').forEach(box => {
+    const btn = box.querySelector('.code-collapse-toggle');
+    const hl = box.querySelector('.highlight');
+    if (!btn || !hl || box.dataset.ready) return;
+    box.dataset.ready = '1';
+    const n = parseInt(box.dataset.lines, 10);
+
+    const measure = () => {
+      const rows = hl.querySelectorAll('code .line');
+      const row = rows[n - 1];
+      if (!row) return;
+      const height = row.getBoundingClientRect().bottom - hl.getBoundingClientRect().top + 16;
+      box.style.setProperty('--code-collapse-height', Math.ceil(height) + 'px');
+    };
+    const set = collapsed => {
+      box.classList.toggle('is-collapsed', collapsed);
+      btn.textContent = collapsed ? btn.dataset.expand : btn.dataset.collapse;
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      if (collapsed) measure();
+    };
+
+    btn.hidden = false;
+    set(true);
+    btn.addEventListener('click', () => {
+      const collapsing = !box.classList.contains('is-collapsed');
+      set(collapsing);
+      if (collapsing && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+    });
+    window.addEventListener('resize', () => box.classList.contains('is-collapsed') && measure());
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+  window.addEventListener('load', setup);
+})();
+</script>
+    {{- end -}}
   {{- end -}}
 {{- else -}}
   {{- warnf "github shortcode: could not fetch %s" $raw -}}
-  <p><a href="{{ $url }}">{{ $name }}</a></p>
+  {{- $link | safeHTML -}}
 {{- end -}}
