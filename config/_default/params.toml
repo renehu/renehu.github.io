@@ -24,7 +24,7 @@ skills = [".NET", "React / Angular", "System & API Integration", "Web Developmen
 [sidebar.avatar]
 enabled = true
 local = true
-src = "img/me.jpeg"
+src = "img/liberty.jpg"
 
 [article]
 math = false
