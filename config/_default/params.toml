@@ -14,12 +14,12 @@ lastUpdated = "Jan 02, 2006 15:04 MST"
 
 [sidebar]
 emoji = "🍥"
-subtitle = "True prosperity begins with benefiting others.\n— Inspired by Lao Tzu, Tao Te Ching"
+subtitle = "Stay Hungry, Stay Foolish"
 
 [sidebar.profile]
-role = "Software Developer"
+role = "Software Engineer"
 location = "Darwin, NT, Australia"
-skills = [".NET", "React / Angular", "System & API Integration", "Web Development", "Open to Opportunities"]
+skills = ["C# /.NET", "React / Angular", "Enterprise Applications", "System & API Integration", "Web Development", "Open to Opportunities"]
 
 [sidebar.avatar]
 enabled = true

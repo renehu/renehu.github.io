@@ -16,7 +16,7 @@ weight: 1 # You can add weight to some posts to override the default sorting (da
 
 Hi, welcome to my little corner of the internet!
 
-I'm **Rene**, a software developer currently based in **Darwin, Northern Territory, Australia**.
+I'm **Rene**, a software engineer currently based in **Darwin, NT, Australia**.
 
 ## My Professional Journey
 
